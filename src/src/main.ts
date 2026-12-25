@@ -16,33 +16,38 @@ const filtreCategorie = document.querySelector<HTMLSelectElement>("#categorie");
 
 let panier: LignePanier[] = [];
 
+function formaterPrix(montant: number): string {
+  return `${montant.toLocaleString("fr-FR").replace(/\u202f/g, " ")} F CFA`;
+}
+
+function creerLignePanier(ligne: LignePanier): HTMLLIElement {
+  const li = document.createElement("li");
+  const texte = document.createTextNode(
+    `${ligne.quantite} × ${ligne.produit.nom} : ${formaterPrix(ligne.produit.prix * ligne.quantite)} `
+  );
+  const boutonRetirer = document.createElement("button");
+
+  boutonRetirer.type = "button";
+  boutonRetirer.textContent = "Retirer";
+  boutonRetirer.addEventListener("click", () => {
+    panier = retirerDuPanier(panier, ligne.produit.id);
+    afficherPanier();
+  });
+
+  li.append(texte, boutonRetirer);
+  return li;
+}
+
 function afficherPanier(): void {
   if (compteur) {
     compteur.textContent = String(nombreArticles(panier));
   }
   if (zoneTotal) {
-    zoneTotal.textContent = `${totalPanier(panier)} FCFA`;
+    zoneTotal.textContent = formaterPrix(totalPanier(panier));
   }
   if (!listePanier) return;
 
-  const elements = panier.map((ligne) => {
-    const li = document.createElement("li");
-    const texte = document.createElement("span");
-    const boutonRetirer = document.createElement("button");
-
-    texte.textContent = `${ligne.produit.nom} × ${ligne.quantite} (${ligne.produit.prix * ligne.quantite} FCFA) `;
-    boutonRetirer.type = "button";
-    boutonRetirer.textContent = "Retirer";
-    boutonRetirer.addEventListener("click", () => {
-      panier = retirerDuPanier(panier, ligne.produit.id);
-      afficherPanier();
-    });
-
-    li.append(texte, boutonRetirer);
-    return li;
-  });
-
-  listePanier.replaceChildren(...elements);
+  listePanier.replaceChildren(...panier.map(creerLignePanier));
 }
 
 function creerCarte(produit: Produit): HTMLElement {
@@ -52,7 +57,7 @@ function creerCarte(produit: Produit): HTMLElement {
   const bouton = document.createElement("button");
 
   titre.textContent = produit.nom;
-  prix.textContent = `${produit.prix} FCFA`;
+  prix.textContent = formaterPrix(produit.prix);
   bouton.type = "button";
 
   if (produit.stock === 0) {
