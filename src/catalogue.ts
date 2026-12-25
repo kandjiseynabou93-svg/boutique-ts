@@ -8,3 +8,16 @@ export const catalogue: Produit[] = [
   { id: 5, nom: "Sandales artisanales", prix: 14000, categorie: "chaussures", stock: 4 },
   { id: 6, nom: "Baskets blanches", prix: 28000, categorie: "chaussures", stock: 2 },
 ];
+function produitsAffiches(): Produit[] {
+  const categorie = filtreCategorie ? filtreCategorie.value : "toutes";
+  const texte = champRecherche
+    ? champRecherche.value.trim().toLowerCase()
+    : "";
+
+  return catalogue.filter((produit) => {
+    const correspondCategorie =
+      categorie === "toutes" || produit.categorie === categorie;
+    const correspondNom = produit.nom.toLowerCase().includes(texte);
+    return correspondCategorie && correspondNom;
+  });
+}

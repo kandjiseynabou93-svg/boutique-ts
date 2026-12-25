@@ -100,3 +100,31 @@ if (filtreCategorie) {
 
 afficherCatalogue();
 afficherPanier();
+function afficherCatalogue(): void {
+  if (!zoneCatalogue) return;
+
+  const filtres = produitsAffiches();
+
+  if (filtres.length === 0) {
+    const message = document.createElement("p");
+    message.textContent = "Aucun produit ne correspond à votre recherche.";
+    zoneCatalogue.replaceChildren(message);
+    return;
+  }
+
+  zoneCatalogue.replaceChildren(...filtres.map(creerCarte));
+}
+function afficherCatalogue(): void {
+  if (!zoneCatalogue) return;
+
+  const filtres = produitsAffiches();
+
+  if (filtres.length === 0) {
+    const message = document.createElement("p");
+    message.textContent = "Aucun produit ne correspond à votre recherche.";
+    zoneCatalogue.replaceChildren(message);
+    return;
+  }
+
+  zoneCatalogue.replaceChildren(...filtres.map(creerCarte));
+}
