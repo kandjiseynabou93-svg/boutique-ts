@@ -1,49 +1,49 @@
 <!doctype html>
 <html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini-boutique</title>
+  </head>
+  <body>
+    <main>
+      <h1>Mini-boutique</h1>
 
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mini-Boutique</title>
-</head>
+      <section>
+        <input id="recherche" type="search" placeholder="Rechercher un produit..." />
+        <select id="categorie">
+          <option value="toutes">Toutes les catégories</option>
+        </select>
+        <select id="tri">
+          <option value="aucun">Ordre par défaut</option>
+          <option value="prix-croissant">Prix croissant</option>
+          <option value="prix-decroissant">Prix décroissant</option>
+          <option value="nom">Nom (A → Z)</option>
+        </select>
+        <ul id="catalogue"></ul>
+      </section>
 
-<body>
+      <section>
+        <h2>Panier (<span id="compteur">0</span>)</h2>
+        <p id="panier-vide">Votre panier est vide.</p>
+        <ul id="panier"></ul>
+        <button id="vider-panier" type="button">Vider le panier</button>
 
-  <header class="entete">
-    <h1>Mini-boutique</h1>
-    <p>Panier : <span id="compteur">0</span> article(s)</p>
-  </header>
+        <div>
+          <input id="code-promo" type="text" placeholder="Code promo (ex: TERANGA10)" />
+          <button id="appliquer-promo" type="button">Appliquer</button>
+          <p id="message-promo"></p>
+        </div>
 
-  <main class="page">
-    <section>   
-      <div id="catalogue"></div>
-      <div class="filtres">
-        <input type="search" name="" id="recherche" placeholder="Rechercher un produit">
-        <select name="" id="filtre-categorie"></select>
-        <option value="toutes">toutes</option>
-        <option value="vetements">vetements</option>
-        <option value="chaussures">chaussures</option>
-        <option value="accessoires">accessoires</option>
-        <option value="maison">maison</option>
-      </div>
+        <div id="resume">
+          <p>Sous-total : <span id="sous-total">0</span> F CFA</p>
+          <p>Remise : <span id="remise">0</span> F CFA</p>
+          <p>Livraison : <span id="livraison">0</span> F CFA</p>
+          <p><strong>Total : <span id="total">0</span> F CFA</strong></p>
+        </div>
+      </section>
+    </main>
 
-      <div id="catalogue" class="grille">
-
-      </div>
-
-      <aside class="panier">
-        <h2>Mon panier</h2>
-        <ul id="lignes-panier"></ul>
-        <p class="total"> 
-          Total : <strong id="total">0F CFA</strong>
-        </p>
-      </aside>
-    </section>
-  </main>
-
-
-  <script type="module" src="/src/main.ts"></script>
-</body>
-
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>
